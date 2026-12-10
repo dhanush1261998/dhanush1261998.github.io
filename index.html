@@ -27,7 +27,7 @@
 
 <header class="page">
   <div class="wrap">
-    <p class="eyebrow">PhD Candidate · Bioengineering · University of Illinois Urbana-Champaign </p>
+    <p class="eyebrow">PhD Candidate · Bioengineering · University of Illinois Urbana-Champaign</p>
     <h1>Dhanush Gandavadi</h1>
     <p class="lede">I use DNA as a <strong>programmable material</strong>. Placing molecules at defined positions, with defined spacing and valency, turns biological questions that depend on geometry into experiments with dials on them — and turns the answers into nanostructures that inhibit viruses, kill cancer cells, and read out immune signaling in real time.</p>
     <p class="lede">My thesis work in <a href="https://bioengineering.illinois.edu/">Prof. Xing Wang's lab</a> spans four connected problems: making DNA assemblies that survive outside a buffer, designing aptamers that recognize their targets, reconstituting protein machinery that depends on spatial organization, and sensing inflammation as it happens.</p>
@@ -57,7 +57,7 @@
         <p>A deep-learning platform that predicts protein–aptamer binding from multimodal sequence models, validated experimentally down to nanomolar affinity, with an automation pipeline that turns hits into aptamer switches.</p>
         <p class="where"><a href="https://doi.org/10.64898/2026.01.06.698056">bioRxiv 2026</a> · under review at <em>Nucleic Acids Research</em></p>
       </article>
-     
+
       <article class="card">
         <span class="chip control">Control</span>
         <h3>CASCAD — reconstituting protein machines</h3>
@@ -71,6 +71,29 @@
         <p>Aptamer-based nanoswitches for multiplexed cytokine sensing inside 3D tumor–immune co-cultures, mapping inflammatory signaling across space and time toward real-time programmable diagnostics.</p>
         <p class="where"><a href="https://bioengineering.illinois.edu/news/spark">CZ Biohub Spark Award, 2025</a></p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="section-label">Tools</p>
+    <div class="portal">
+      <div class="portal-copy">
+        <h2>Nanoswitch portal</h2>
+        <p>A web interface for docking protein–aptamer complexes. Upload a docked PDB and inspect the structure in the browser, or run the docking through HADDOCK from the portal itself.</p>
+        <p>Built to take aptamer design work out of the terminal, so collaborators can look at a complex without installing anything.</p>
+      </div>
+      <div>
+        <button class="portal-thumb" id="portal-open" aria-label="Play a walkthrough of the Nanoswitch portal">
+          <img src="nanoswitch-poster.jpg" alt="The Nanoswitch portal showing a docked protein-aptamer complex">
+          <span class="portal-play" aria-hidden="true">
+            <svg width="11" height="13" viewBox="0 0 11 13" fill="currentColor"><path d="M0 0l11 6.5L0 13z"/></svg>
+            Watch the walkthrough
+          </span>
+        </button>
+        <p class="portal-caption">40-second screen recording, no sound needed.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -126,6 +149,40 @@
     <span class="copy">Urbana, Illinois</span>
   </div>
 </footer>
+
+<div class="lightbox" id="portal-lightbox" role="dialog" aria-modal="true" aria-label="Nanoswitch portal walkthrough">
+  <button class="lightbox-close" id="portal-close">Close &times;</button>
+  <video id="portal-video" src="nanoswitch-portal.mp4" poster="nanoswitch-poster.jpg" controls preload="none" playsinline></video>
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById('portal-lightbox');
+  var vid = document.getElementById('portal-video');
+  var openBtn = document.getElementById('portal-open');
+  var closeBtn = document.getElementById('portal-close');
+  if (!box || !vid || !openBtn || !closeBtn) return;
+
+  function open() {
+    box.classList.add('is-open');
+    vid.play().catch(function () {});
+    closeBtn.focus();
+  }
+
+  function close() {
+    box.classList.remove('is-open');
+    vid.pause();
+    openBtn.focus();
+  }
+
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && box.classList.contains('is-open')) close();
+  });
+})();
+</script>
 
 </body>
 </html>
