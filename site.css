@@ -441,6 +441,111 @@ section:last-of-type { border-bottom: none; }
   .award-list .yr { order: -1; }
 }
 
+/* ---------- portal / video ---------- */
+
+.portal {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.3fr);
+  gap: 28px;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .portal { grid-template-columns: 1fr; gap: 20px; }
+}
+
+.portal-copy p { margin-bottom: 12px; }
+.portal-copy p:last-child { margin-bottom: 0; }
+
+.portal-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--surface);
+  cursor: pointer;
+  line-height: 0;
+}
+
+.portal-thumb img { width: 100%; height: auto; display: block; }
+
+.portal-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 14, 18, 0.18);
+  transition: background 0.15s ease;
+}
+
+.portal-thumb:hover::after { background: rgba(10, 14, 18, 0.06); }
+
+.portal-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px 10px 15px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+}
+
+.portal-caption {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  margin-top: 9px;
+  line-height: 1.45;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(8, 11, 14, 0.9);
+}
+
+.lightbox.is-open { display: flex; }
+
+.lightbox video {
+  max-width: min(1100px, 100%);
+  max-height: 84vh;
+  width: auto;
+  border-radius: 4px;
+  background: #000;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-family: var(--body);
+  font-size: 0.85rem;
+  padding: 7px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.12); }
+
 /* ---------- placeholder marker ---------- */
 
 .fill {
